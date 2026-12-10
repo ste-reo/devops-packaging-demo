@@ -1,2 +1,4 @@
 target/
+nexus-data/
+.env
 devops-packaging-demo-submission.zip

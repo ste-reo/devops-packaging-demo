@@ -1,0 +1,4 @@
+POM HTTP:
+  status=200 bytes=1854
+JAR HTTP:
+  status=200 bytes=20172636

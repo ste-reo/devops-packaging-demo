@@ -1,0 +1,199 @@
+{
+  "items" : [ {
+    "id" : "bWF2ZW4tcmVsZWFzZXM6NGYxYmJjZGQ",
+    "repository" : "maven-releases",
+    "format" : "maven2",
+    "group" : "com.stereo",
+    "name" : "devops-packaging-demo",
+    "version" : "1.0.0",
+    "assets" : [ {
+      "downloadUrl" : "http://localhost:8081/repository/maven-releases/com/stereo/devops-packaging-demo/1.0.0/devops-packaging-demo-1.0.0.pom",
+      "path" : "/com/stereo/devops-packaging-demo/1.0.0/devops-packaging-demo-1.0.0.pom",
+      "id" : "bWF2ZW4tcmVsZWFzZXM6NGYxYmJjZGQ",
+      "repository" : "maven-releases",
+      "format" : "maven2",
+      "checksum" : {
+        "sha256" : "0cbe1427831ab831dd261b0a0b60f800a727cee480cf1262c452d22753d29f7c",
+        "md5" : "23d1d01475e8576348e4087f78464fc4",
+        "sha512" : "a67e2397e3ff1769352975d20025ddd592f3e7be524d9f57daf96d8cee7fd78121840a59f92b5e95d2d1aa6768f7eaf4feea8ed52483050915e584e2e252e18b",
+        "sha1" : "b79a767b2dd2b6116269cde3c104e269582907f9"
+      },
+      "contentType" : "application/xml",
+      "lastModified" : "2026-12-10T17:10:17.507+00:00",
+      "lastDownloaded" : "2026-12-10T17:09:19.186+00:00",
+      "uploader" : null,
+      "uploaderIp" : null,
+      "fileSize" : 1854,
+      "blobCreated" : "2026-12-10T17:03:27.404+00:00",
+      "blobStoreName" : "default",
+      "blobUpdated" : "2026-12-10T17:10:17.507+00:00",
+      "blobRef" : "default@097e94ae-449e-4e3f-9416-1c773ad0ca70@2026-12-10T17:10",
+      "lastVerified" : null,
+      "registryUrl" : null,
+      "maven2" : {
+        "extension" : "pom",
+        "artifactId" : "devops-packaging-demo",
+        "baseVersion" : "1.0.0",
+        "version" : "1.0.0",
+        "groupId" : "com.stereo"
+      }
+    }, {
+      "downloadUrl" : "http://localhost:8081/repository/maven-releases/com/stereo/devops-packaging-demo/1.0.0/devops-packaging-demo-1.0.0.jar",
+      "path" : "/com/stereo/devops-packaging-demo/1.0.0/devops-packaging-demo-1.0.0.jar",
+      "id" : "bWF2ZW4tcmVsZWFzZXM6OWUzNzc5YmE",
+      "repository" : "maven-releases",
+      "format" : "maven2",
+      "checksum" : {
+        "sha256" : "0cfe2452da947d36ac6d5860ad23f9fc87447e0dee8ccef1b2a17a26f6b758ee",
+        "md5" : "6d21edc422ef68953fa561535628dbdc",
+        "sha512" : "ab95e6fce7d2b8b7b378c41e5f6d4756dd4332354997367f0879d7d21ddf535d2d74594d8ea5d852273e996ed8827dbab80efedea0ffeaff8b442ffeb0df6986",
+        "sha1" : "dcc085d2137d112fbcb3fe3d9ddd950d39e544c5"
+      },
+      "contentType" : "application/java-archive",
+      "lastModified" : "2026-12-10T17:10:18.909+00:00",
+      "lastDownloaded" : "2026-12-10T17:07:05.312+00:00",
+      "uploader" : null,
+      "uploaderIp" : null,
+      "fileSize" : 20172636,
+      "blobCreated" : "2026-12-10T17:03:28.130+00:00",
+      "blobStoreName" : "default",
+      "blobUpdated" : "2026-12-10T17:10:18.909+00:00",
+      "blobRef" : "default@55cb7492-8631-4bcf-a970-2ad0dadcf771@2026-12-10T17:10",
+      "lastVerified" : null,
+      "registryUrl" : null,
+      "maven2" : {
+        "extension" : "jar",
+        "artifactId" : "devops-packaging-demo",
+        "baseVersion" : "1.0.0",
+        "version" : "1.0.0",
+        "groupId" : "com.stereo"
+      }
+    }, {
+      "downloadUrl" : "http://localhost:8081/repository/maven-releases/com/stereo/devops-packaging-demo/1.0.0/devops-packaging-demo-1.0.0.pom.sha1",
+      "path" : "/com/stereo/devops-packaging-demo/1.0.0/devops-packaging-demo-1.0.0.pom.sha1",
+      "id" : "bWF2ZW4tcmVsZWFzZXM6ZWQ1MzM2OTc",
+      "repository" : "maven-releases",
+      "format" : "maven2",
+      "checksum" : {
+        "sha256" : "a837c7ebf3d1bc5f41953069b3ed68378c9263beaf00911745d151e79e64653c",
+        "md5" : "7c5ea72fdf8ef09e87a96e035d28ba54",
+        "sha512" : "e3b1915017784cc43396c88089150a6dbbb057eea1cd085ce74296d37b8aac9431d5b77974fe64f05c85220bc15d52160b94d66557aa6105f68b6621ba58d378",
+        "sha1" : "55ee46448bcdf64b77a00ff371f65d3ab7ca055d"
+      },
+      "contentType" : "application/octet-stream",
+      "lastModified" : "2026-12-10T17:10:17.690+00:00",
+      "lastDownloaded" : null,
+      "uploader" : null,
+      "uploaderIp" : null,
+      "fileSize" : 40,
+      "blobCreated" : "2026-12-10T17:05:39.505+00:00",
+      "blobStoreName" : "default",
+      "blobUpdated" : "2026-12-10T17:10:17.690+00:00",
+      "blobRef" : "default@58c37c42-d461-40a6-ba6e-ccbbfe28ce39@2026-12-10T17:10",
+      "lastVerified" : null,
+      "registryUrl" : null,
+      "maven2" : {
+        "extension" : "pom.sha1",
+        "artifactId" : "devops-packaging-demo",
+        "baseVersion" : "1.0.0",
+        "version" : "1.0.0",
+        "groupId" : "com.stereo"
+      }
+    }, {
+      "downloadUrl" : "http://localhost:8081/repository/maven-releases/com/stereo/devops-packaging-demo/1.0.0/devops-packaging-demo-1.0.0.pom.md5",
+      "path" : "/com/stereo/devops-packaging-demo/1.0.0/devops-packaging-demo-1.0.0.pom.md5",
+      "id" : "bWF2ZW4tcmVsZWFzZXM6M2M2ZWYzNzQ",
+      "repository" : "maven-releases",
+      "format" : "maven2",
+      "checksum" : {
+        "sha256" : "681995d09389b01d1a6be53b751e54814d1f370305f8e65a10a54aef6402edf8",
+        "md5" : "a46fb40f8b301c726da5cbf92bd27b16",
+        "sha512" : "a3e6a630644edf98333e4c03073b4b1047af18b5b629043a3ec57963e180a1b2e352735ed5f3c8c524f0282e84ccdfebf404c7f572087db4b55ce54f103c05a6",
+        "sha1" : "402b68f6f6338a321901511900110b8849943b28"
+      },
+      "contentType" : "application/octet-stream",
+      "lastModified" : "2026-12-10T17:10:17.870+00:00",
+      "lastDownloaded" : null,
+      "uploader" : null,
+      "uploaderIp" : null,
+      "fileSize" : 32,
+      "blobCreated" : "2026-12-10T17:05:43.435+00:00",
+      "blobStoreName" : "default",
+      "blobUpdated" : "2026-12-10T17:10:17.870+00:00",
+      "blobRef" : "default@9609d731-3679-4dd3-aa1b-fb4fc1df0ad2@2026-12-10T17:10",
+      "lastVerified" : null,
+      "registryUrl" : null,
+      "maven2" : {
+        "extension" : "pom.md5",
+        "artifactId" : "devops-packaging-demo",
+        "baseVersion" : "1.0.0",
+        "version" : "1.0.0",
+        "groupId" : "com.stereo"
+      }
+    }, {
+      "downloadUrl" : "http://localhost:8081/repository/maven-releases/com/stereo/devops-packaging-demo/1.0.0/devops-packaging-demo-1.0.0.jar.sha1",
+      "path" : "/com/stereo/devops-packaging-demo/1.0.0/devops-packaging-demo-1.0.0.jar.sha1",
+      "id" : "bWF2ZW4tcmVsZWFzZXM6OGI4YWIwNTE",
+      "repository" : "maven-releases",
+      "format" : "maven2",
+      "checksum" : {
+        "sha256" : "af609587f6fb142875dffd380bbec7ac7306036114e8ff8269685a5a0f20cf9e",
+        "md5" : "4528e4131113e3b47e988826f23c3d7f",
+        "sha512" : "1b2629c0f29faef2728d009b5b3a88a4c0747d4601259034fc48db3a2c170ff26dcadd9f58c6bf5ea2e1e5d571f8f826dc9a9b19f68d69645b7519e3f8a68a60",
+        "sha1" : "6cc641f0e04eb2e4c55339baf7311acb288c0280"
+      },
+      "contentType" : "application/octet-stream",
+      "lastModified" : "2026-12-10T17:10:19.071+00:00",
+      "lastDownloaded" : "2026-12-10T17:07:05.626+00:00",
+      "uploader" : null,
+      "uploaderIp" : null,
+      "fileSize" : 40,
+      "blobCreated" : "2026-12-10T17:05:45.052+00:00",
+      "blobStoreName" : "default",
+      "blobUpdated" : "2026-12-10T17:10:19.071+00:00",
+      "blobRef" : "default@f8be632b-e93f-4bea-a1f4-d35993fab897@2026-12-10T17:10",
+      "lastVerified" : null,
+      "registryUrl" : null,
+      "maven2" : {
+        "extension" : "jar.sha1",
+        "artifactId" : "devops-packaging-demo",
+        "baseVersion" : "1.0.0",
+        "version" : "1.0.0",
+        "groupId" : "com.stereo"
+      }
+    }, {
+      "downloadUrl" : "http://localhost:8081/repository/maven-releases/com/stereo/devops-packaging-demo/1.0.0/devops-packaging-demo-1.0.0.jar.md5",
+      "path" : "/com/stereo/devops-packaging-demo/1.0.0/devops-packaging-demo-1.0.0.jar.md5",
+      "id" : "bWF2ZW4tcmVsZWFzZXM6ZGFhNjZkMmU",
+      "repository" : "maven-releases",
+      "format" : "maven2",
+      "checksum" : {
+        "sha256" : "597ac9686438fcd88aecb46779e4c89c38d60603ddf2dbe385d2e3935c7e9c5e",
+        "md5" : "d900cff961326acaf26bb6d71442d3e5",
+        "sha512" : "87235883d91cd7cada5307c3e80c96f7cfac00f78d3af105eb5de93277d740db2827a1fde723f0f6a4fb8dfa23d1884f2118f5f328edfc3fb02bc8194f928e67",
+        "sha1" : "b5a53534e85d841f4013f290611133d096767060"
+      },
+      "contentType" : "application/octet-stream",
+      "lastModified" : "2026-12-10T17:10:19.111+00:00",
+      "lastDownloaded" : null,
+      "uploader" : null,
+      "uploaderIp" : null,
+      "fileSize" : 32,
+      "blobCreated" : "2026-12-10T17:05:45.146+00:00",
+      "blobStoreName" : "default",
+      "blobUpdated" : "2026-12-10T17:10:19.111+00:00",
+      "blobRef" : "default@a1af8c35-2e2a-464f-8a2d-934b2cf1f92f@2026-12-10T17:10",
+      "lastVerified" : null,
+      "registryUrl" : null,
+      "maven2" : {
+        "extension" : "jar.md5",
+        "artifactId" : "devops-packaging-demo",
+        "baseVersion" : "1.0.0",
+        "version" : "1.0.0",
+        "groupId" : "com.stereo"
+      }
+    } ]
+  } ],
+  "continuationToken" : null,
+  "total" : 1
+}
