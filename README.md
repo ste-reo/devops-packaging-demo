@@ -79,6 +79,27 @@ curl http://localhost:8081/health
 
 Both requests should return HTTP 200 with a plain-text body containing `OK`.
 
+### Automated Tests
+
+Run the Maven test lifecycle:
+
+```bash
+mvn test
+```
+
+The test suite verifies that `HealthController` returns HTTP 200 and the body `OK` for `/health`.
+
+### Artifact Integrity Validation
+
+After packaging, generate and verify the executable JAR checksum and confirm that the packaged application classes are present:
+
+```bash
+mvn clean package
+scripts/verify-artifact.sh
+```
+
+The validation script writes [devops-packaging-demo-1.0.0.jar.sha256](evidence/devops-packaging-demo-1.0.0.jar.sha256) and verifies it with SHA-256.
+
 ## 3. Project Features and Implementation
 
 This section documents the implementation of each packaging task, including configuration files, commands, technical explanations, and observed results.
@@ -240,6 +261,8 @@ The packaged application and dependency workflow were checked with the following
 | Executable JAR build | `mvn clean package` | `BUILD SUCCESS`; created `target/devops-packaging-demo-1.0.0.jar`. |
 | Development smoke check | Run the JAR with `config/dev/`, then `curl http://localhost:8080/health` | Returned `OK`. |
 | Staging smoke check | Run the same JAR with `config/staging/`, then `curl http://localhost:8081/health` | Returned `OK`. |
+| Unit test | `mvn test` | The health-controller test verifies HTTP 200 and the `OK` response body. |
+| Artifact integrity | `scripts/verify-artifact.sh` | Generates and verifies the JAR SHA-256 checksum and confirms packaged application classes. |
 | Dependency audit | OWASP Dependency-Check Maven plugin `13.0.0` | The final report recorded 39 dependencies scanned (17 unique), 0 vulnerable dependencies, 0 vulnerabilities, and 0 suppressed. The Sonatype OSS Index analyzer was disabled because credentials were not configured; NVD and CISA KEV ran. |
 | Artifact repository simulation | `mvn clean install`, followed by `dependency:get` from the local file repository | Maven installed the artifact locally, and retrieval into a fresh client cache was reported. |
 
@@ -250,6 +273,7 @@ The repository contains screenshots and text logs for the build, health checks, 
 - [Dependency audit screenshot](evidence/dependency-audit.png.png)
 - [Complete Dependency-Check HTML report](evidence/dependency-check-report.html)
 - [Development and staging health-check text log](evidence/health-checks.txt)
+- [Executable JAR SHA-256 checksum](evidence/devops-packaging-demo-1.0.0.jar.sha256)
 
 The generated JAR is under `target/`, which is excluded by `.gitignore`. Include [target/devops-packaging-demo-1.0.0.jar](target/devops-packaging-demo-1.0.0.jar) separately in the submission archive.
 
@@ -270,6 +294,11 @@ The generated JAR is under `target/`, which is excluded by `.gitignore`. Include
 - Spring Boot
 - Apache Maven
 
+**Language scope:**
+
+- The implemented application and packaging workflow are Java-only.
+- Node.js and Python support are not applicable to this Spring Boot/Maven assignment.
+
 Maven manages the application dependencies and automates the build and packaging process.
 
 ## 6. Known Scope and Limitations
@@ -289,6 +318,7 @@ A submission archive should contain:
 - [target/devops-packaging-demo-1.0.0.jar](target/devops-packaging-demo-1.0.0.jar), exported explicitly because `target/` is ignored by Git.
 - This README and the evidence files under `evidence/`.
 - [The complete Dependency-Check HTML report](evidence/dependency-check-report.html).
+- [The release changelog](CHANGELOG.md).
 
 The archive should include only repository source and generated submission artifacts. It should not include local Maven caches or credentials.
 
