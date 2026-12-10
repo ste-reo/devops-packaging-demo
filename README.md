@@ -44,68 +44,214 @@ The main goals of this project are:
 
 9. **Maintain a Professional Workflow:** Organize source code, configuration files, documentation, and execution evidence in a structured Git repository.
 
+## Quick Start
+
+### Prerequisites
+
+- Java 25 JDK
+- Apache Maven 3.9.12 or a compatible Maven 3 release
+
+Build and verify the package:
+
+```bash
+git clone <repository-url>
+cd devops-packaging-demo
+mvn clean package
+java -jar target/devops-packaging-demo-1.0.0.jar
+```
+
+Run with the development or staging configuration in separate terminals:
+
+```bash
+java -jar target/devops-packaging-demo-1.0.0.jar --spring.config.additional-location=file:./config/dev/
+```
+
+```bash
+java -jar target/devops-packaging-demo-1.0.0.jar --spring.config.additional-location=file:./config/staging/
+```
+
+Verify the application:
+
+```bash
+curl http://localhost:8080/health
+curl http://localhost:8081/health
+```
+
+Both requests should return HTTP 200 with a plain-text body containing `OK`.
+
 ## 3. Project Features and Implementation
 
-This section will document the implementation of each packaging task, including configuration files, commands, technical explanations, and observed results.
+This section documents the implementation of each packaging task, including configuration files, commands, technical explanations, and observed results.
 
 ### Task 1: Application Dependency Identification and Declaration
 
 **Configuration file:** `pom.xml`
 
-Identify the external dependencies required by the Spring Boot application and understand how Maven declares them through the Project Object Model (POM).
+Maven uses the Project Object Model (`pom.xml`) to describe the application and the libraries it needs. The application directly declares `spring-boot-starter-web`, which provides the components needed to build and serve a web application.
 
-Implementation will cover:
+The starter also brings in transitive dependencies: libraries Maven includes because the direct dependency needs them. In this project, those include Spring Web MVC, embedded Tomcat, Jackson for JSON, and logging libraries.
 
-- Understanding the application structure.
-- Identifying required external libraries.
-- Declaring dependencies in `pom.xml`.
-- Understanding dependency coordinates and versions.
-- Distinguishing direct and transitive dependencies.
+The project used Spring Boot parent `4.2.0`. It manages compatible versions for the Spring Boot dependencies, so the web starter does not need a version specified separately in `pom.xml`.
+
+The resolved dependency tree was checked with:
+
+```bash
+mvn dependency:tree
+```
 
 ### Task 2: Dependency Installation and Resolution
 
-Explore how Maven retrieves and resolves declared dependencies using its dependency management mechanisms.
+Maven reads the dependencies declared in `pom.xml`, downloads any missing artifacts from the configured repository, and resolves the libraries those dependencies need. These additional libraries are called transitive dependencies.
+
+Commands used:
+
+- `mvn dependency:tree` displays the direct and transitive dependencies.
+- `mvn -U versions:display-dependency-updates` checks for newer dependency versions. It reports available updates but does not change `pom.xml`.
+- `mvn clean package` removes the previous build output, resolves dependencies, and builds the application package.
+
+The dependency tree showed `spring-boot-starter-web` and its transitive libraries. The update check reported Spring Boot `4.2.0` as available instead of `4.0.1`. The parent version was then changed manually in `pom.xml`, and `mvn clean package` completed successfully. Spring Boot manages the compatible versions of the transitive dependencies.
 
 ### Task 3: Project Metadata and Semantic Versioning
 
-Configure application metadata and establish a versioning strategy using MAJOR.MINOR.PATCH.
+The project metadata is defined in `pom.xml`:
 
+- Group ID: `com.stereo`
+- Artifact ID: `devops-packaging-demo`
+- Project version: `1.0.0`
+- Name: `DevOps Packaging Demo`
+
+The application uses MAJOR.MINOR.PATCH versioning. The current project version is `1.0.0`, representing the first stable packaged version.
+
+- **MAJOR** increases for changes that break compatibility, such as removing or changing an existing API.
+- **MINOR** increases for new features that remain backward-compatible.
+- **PATCH** increases for backward-compatible bug fixes.
+
+For example, a bug fix could produce `1.0.1`, a compatible feature could produce `1.1.0`, and a breaking change could produce `2.0.0`.
+
+The Spring Boot parent version (`4.2.0`) identifies the framework version and manages dependency versions. It is separate from this application’s version (`1.0.0`).
 ### Task 4: Environment-Specific Configuration
 
-Separate configuration values from application code to support different deployment environments.
+Configuration is stored outside the application source and JAR:
+
+- `config/dev/application.properties` sets `server.port=8080`.
+- `config/staging/application.properties` sets `server.port=8081`.
+
+The same JAR loads either configuration at startup.
+
+Commands used to create the files:
+
+```bash
+mkdir -p config/dev config/staging
+printf 'server.port=8080\n' > config/dev/application.properties
+printf 'server.port=8081\n' > config/staging/application.properties
+```
+
+Commands used to run the JAR with each configuration:
+
+```bash
+java -jar target/devops-packaging-demo-1.0.0.jar --spring.config.additional-location=file:./config/dev/
+java -jar target/devops-packaging-demo-1.0.0.jar --spring.config.additional-location=file:./config/staging/
+```
 
 ### Task 5: Application Build and Artifact Generation
 
-Use Maven build automation to compile and package the application into an executable JAR.
+Maven build automation was used to compile and package the application into an executable JAR.
+The project uses Maven and the Spring Boot Maven plugin to create a distributable executable JAR containing the application and its runtime dependencies.
+
+Command used:
+
+```bash
+mvn clean package
+```
+
+The build completed successfully and created target/devops-packaging-demo-1.0.0.jar. Spring Boot repackaged the artifact with its dependencies under BOOT-INF/, so it can be run with java -jar. The .jar file is the executable artifact; Maven also keeps the pre-repackaged archive as .jar.original.
 
 ### Task 6: Packaged Application Verification
 
-Verify the packaged application by running it under simulated development and staging configurations.
+The packaged application was verified by running it under simulated development and staging configurations.
+
+The same executable JAR was run with external configuration for two simulated environments. The `/health` endpoint returned `OK` in both.
+
+Development:
+
+```bash
+java -jar target/devops-packaging-demo-1.0.0.jar --spring.config.additional-location=file:./config/dev/
+curl http://localhost:8080/health
+```
+
+Staging:
+
+```bash
+java -jar target/devops-packaging-demo-1.0.0.jar --spring.config.additional-location=file:./config/staging/
+curl http://localhost:8081/health
+```
+
+Both responses were OK, confirming that the packaged application started successfully with each environment’s configuration.
 
 ### Task 7: Dependency Security Audit
 
-Inspect application dependencies for known security vulnerabilities and document relevant findings.
+OWASP Dependency-Check Maven plugin `13.0.0` was used to check the project’s dependencies against known vulnerability data.
 
-### Task 8: Artifact Repository Simulation (Optional)
+Set `NVD_KEY` to a locally obtained NVD API key when the optional API-key form of the command is used. Do not commit the key or place it in `pom.xml`. The key is optional for a basic local scan:
 
-Explore how distributable artifacts can be published to and retrieved from a centralized artifact repository.
+```bash
+mvn org.owasp:dependency-check-maven:13.0.0:check -DnvdApiKey="$NVD_KEY"
+```
+
+The initial scan, while the project used Spring Boot 4.0.1, was reported to find 96 CVEs across 6 dependencies. This is retained only as a historical project observation because the original report is not present in the repository. The Spring Boot parent was updated to 4.2.0, the application was rebuilt, and the final scan was rerun.
+
+The final Dependency-Check results reported:
+
+- 39 dependencies scanned
+- 17 unique dependencies
+- 0 vulnerable dependencies
+- 0 vulnerabilities
+- 0 suppressed
+
+The NVD and CISA KEV analyzers ran. The Sonatype OSS Index analyzer was disabled because credentials were not configured. Dependency-Check is a best-effort tool and may produce false positives or false negatives, so the report does not guarantee that the application is vulnerability-free. The NVD API key was supplied locally and was not added to the project files.
+
+### Task 8: Artifact Repository Simulation
+
+The project explored how distributable artifacts can be published to and retrieved from a local Maven repository.
+A local file-based Maven repository was used to simulate publishing and retrieving an artifact. This exercise did not use a shared repository server.
+
+The artifact was published to the local Maven repository with:
+
+```bash
+mvn clean install
+```
+
+It was then retrieved from that repository into a fresh client cache with:
+
+```bash
+mvn -Dmaven.repo.local=/tmp/devops-m2-client org.apache.maven.plugins:maven-dependency-plugin:3.11.0:get -Dartifact=com.stereo:devops-packaging-demo:1.0.0 -DremoteRepositories=local-m2::default::file:///home/victor/.m2/repository -Dtransitive=false
+```
+
+The local Maven repository exercise reported successful installation and retrieval.
 
 ## 4. Testing and Evidence
 
-This section will document the practical verification performed throughout the project.
+The packaged application and dependency workflow were checked with the following commands and results:
 
-Evidence will include:
+| Check | Command or evidence | Result |
+|---|---|---|
+| Dependency resolution | `mvn dependency:tree` | Maven displayed the direct web starter and its transitive dependencies. |
+| Dependency update check | `mvn -U versions:display-dependency-updates` | Reported Spring Boot `4.2.0` as an update from `4.0.1`; the parent version was then updated in `pom.xml`. |
+| Executable JAR build | `mvn clean package` | `BUILD SUCCESS`; created `target/devops-packaging-demo-1.0.0.jar`. |
+| Development smoke check | Run the JAR with `config/dev/`, then `curl http://localhost:8080/health` | Returned `OK`. |
+| Staging smoke check | Run the same JAR with `config/staging/`, then `curl http://localhost:8081/health` | Returned `OK`. |
+| Dependency audit | OWASP Dependency-Check Maven plugin `13.0.0` | The final report recorded 39 dependencies scanned (17 unique), 0 vulnerable dependencies, 0 vulnerabilities, and 0 suppressed. The Sonatype OSS Index analyzer was disabled because credentials were not configured; NVD and CISA KEV ran. |
+| Artifact repository simulation | `mvn clean install`, followed by `dependency:get` from the local file repository | Maven installed the artifact locally, and retrieval into a fresh client cache was reported. |
 
-- Dependency configuration and Maven output.
-- Successful dependency resolution.
-- Project version and metadata verification.
-- Build and packaging results.
-- Generated JAR inspection.
-- Application execution logs.
-- Environment configuration verification.
-- Dependency security audit results.
+The repository contains screenshots and text logs for the build, health checks, and dependency audit:
 
-Screenshots and relevant execution evidence will be organized within the repository.
+- [Package build screenshot](evidence/package-build.png)
+- [Development and staging health-check screenshot](evidence/dev-staging-health-check.png)
+- [Dependency audit screenshot](evidence/dependency-audit.png.png)
+- [Complete Dependency-Check HTML report](evidence/dependency-check-report.html)
+- [Development and staging health-check text log](evidence/health-checks.txt)
+
+The generated JAR is under `target/`, which is excluded by `.gitignore`. Include [target/devops-packaging-demo-1.0.0.jar](target/devops-packaging-demo-1.0.0.jar) separately in the submission archive.
 
 ## 5. Environment and Requirements
 
@@ -124,22 +270,30 @@ Screenshots and relevant execution evidence will be organized within the reposit
 - Spring Boot
 - Apache Maven
 
-The project uses Maven to manage application dependencies and automate the software build process.
+Maven manages the application dependencies and automates the build and packaging process.
 
 ## 6. Known Scope and Limitations
 
-- The application is intentionally lightweight; the primary focus is software packaging rather than application feature development.
-- The project demonstrates packaging practices within the Java and Spring Boot ecosystem.
-- Development and staging environments are simulated locally.
-- Security audit findings will depend on the dependency versions and audit tools used.
-- The project is intended as a practical DevOps learning exercise and is not designed as a production application.
+- The application is intentionally lightweight and focuses on packaging rather than feature development.
+- Development and staging are simulated locally with external configuration files.
+- The artifact repository exercise used a local file-based repository, not a shared repository server.
+- The Sonatype OSS Index analyzer was disabled because credentials were not configured.
+- Dependency-Check is a best-effort scanner; its result does not guarantee that the application is free of vulnerabilities.
+- This project is a learning exercise and is not intended as a production application.
 
-## 7. Conclusion
+## 7. Submission Contents
 
-This project explores the software packaging process within the Java ecosystem using Spring Boot and Maven.
+A submission archive should contain:
 
-It aims to provide practical experience in dependency management, build automation, semantic versioning, application configuration, artifact generation, and security auditing.
+- The Maven project, including `pom.xml`, source files, and external environment configuration.
+- [target/devops-packaging-demo-1.0.0.jar](target/devops-packaging-demo-1.0.0.jar), exported explicitly because `target/` is ignored by Git.
+- This README and the evidence files under `evidence/`.
+- [The complete Dependency-Check HTML report](evidence/dependency-check-report.html).
 
-The project also reinforces professional development practices through Git version control, structured documentation, reproducible builds, and execution evidence.
+The archive should include only repository source and generated submission artifacts. It should not include local Maven caches or credentials.
 
-The completed work will demonstrate how software packaging helps prepare applications for consistent distribution and execution across different environments.
+## 8. Conclusion
+
+This project used Spring Boot and Maven to declare and resolve dependencies, apply a semantic versioning strategy, separate environment configuration, and build an executable JAR.
+
+The JAR returned `OK` in the simulated development and staging environments. The final dependency audit reported 39 dependencies scanned (17 unique), 0 vulnerable dependencies, 0 vulnerabilities, and 0 suppressed after the Spring Boot parent was updated to `4.2.0`. A local file-based repository was used to simulate publishing and retrieving the artifact.

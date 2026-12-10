@@ -1,0 +1,15 @@
+2026-12-10T01:44:28+01:00
+Development — port 8080
+HTTP/1.1 200 
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 2
+Date: Thu, 10 Dec 2026 00:44:29 GMT
+
+OK
+Staging — port 8081
+HTTP/1.1 200 
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 2
+Date: Thu, 10 Dec 2026 00:44:31 GMT
+
+OK
