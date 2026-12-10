@@ -1,0 +1,33 @@
+name: Build and Verify
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Run tests and package
+        run: mvn clean package
+
+      - name: Verify executable artifact
+        run: scripts/verify-artifact.sh
+
+      - name: Upload executable JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: devops-packaging-demo-1.0.0
+          path: target/devops-packaging-demo-1.0.0.jar

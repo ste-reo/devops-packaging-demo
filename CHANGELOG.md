@@ -8,6 +8,7 @@ MAJOR.MINOR.PATCH semantic versioning.
 ## [1.0.0] - 2026-12-10
 
 ### Added
+
 - Maven Spring Boot executable JAR packaging.
 - External development and staging configuration files.
 - `/health` endpoint for environment smoke checks.
@@ -16,3 +17,5 @@ MAJOR.MINOR.PATCH semantic versioning.
 - Local file-based Maven repository publication simulation.
 - Health endpoint unit test.
 - Artifact checksum and structure validation script.
+- Submission archive automation script.
+- GitHub Actions build and validation workflow.

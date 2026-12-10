@@ -6,11 +6,11 @@ Software Packaging with Spring Boot and Maven is a hands-on DevOps project focus
 
 The project demonstrates how application source code, external dependencies, configuration files, and build instructions can be managed and packaged into a standardized, distributable artifact.
 
-Using a simple Spring Boot application, the project explores how Maven supports dependency management, build automation, version control, and application packaging.
+Using a simple Spring Boot application, the project demonstrates how Maven supports dependency management, build automation, version control, and application packaging.
 
 The project is designed to develop practical knowledge of the software packaging process and its role in maintaining application consistency across different environments.
 
-Key DevOps concepts explored include:
+Key DevOps concepts covered include:
 
 - Software dependency management
 - Maven build lifecycle
@@ -100,6 +100,16 @@ scripts/verify-artifact.sh
 
 The validation script writes [devops-packaging-demo-1.0.0.jar.sha256](evidence/devops-packaging-demo-1.0.0.jar.sha256) and verifies it with SHA-256.
 
+### Submission Archive
+
+Create a submission ZIP containing the source, configuration, documentation, evidence, and executable JAR:
+
+```bash
+scripts/create-submission-archive.sh
+```
+
+The script rebuilds and validates the JAR before packaging it. It also writes an archive checksum under `evidence/`.
+
 ## 3. Project Features and Implementation
 
 This section documents the implementation of each packaging task, including configuration files, commands, technical explanations, and observed results.
@@ -130,7 +140,7 @@ Commands used:
 - `mvn -U versions:display-dependency-updates` checks for newer dependency versions. It reports available updates but does not change `pom.xml`.
 - `mvn clean package` removes the previous build output, resolves dependencies, and builds the application package.
 
-The dependency tree showed `spring-boot-starter-web` and its transitive libraries. The update check reported Spring Boot `4.2.0` as available instead of `4.0.1`. The parent version was then changed manually in `pom.xml`, and `mvn clean package` completed successfully. Spring Boot manages the compatible versions of the transitive dependencies.
+The dependency tree includes `spring-boot-starter-web` and its transitive libraries. The update check identified Spring Boot `4.2.0` as available instead of `4.0.1`. The parent version was changed to `4.2.0` in `pom.xml`, and `mvn clean package` completed successfully.
 
 ### Task 3: Project Metadata and Semantic Versioning
 
@@ -150,6 +160,7 @@ The application uses MAJOR.MINOR.PATCH versioning. The current project version i
 For example, a bug fix could produce `1.0.1`, a compatible feature could produce `1.1.0`, and a breaking change could produce `2.0.0`.
 
 The Spring Boot parent version (`4.2.0`) identifies the framework version and manages dependency versions. It is separate from this application’s version (`1.0.0`).
+
 ### Task 4: Environment-Specific Configuration
 
 Configuration is stored outside the application source and JAR:
@@ -176,8 +187,7 @@ java -jar target/devops-packaging-demo-1.0.0.jar --spring.config.additional-loca
 
 ### Task 5: Application Build and Artifact Generation
 
-Maven build automation was used to compile and package the application into an executable JAR.
-The project uses Maven and the Spring Boot Maven plugin to create a distributable executable JAR containing the application and its runtime dependencies.
+Maven build automation was used to compile and package the application into an executable JAR. The Spring Boot Maven plugin created a distributable archive containing the application and its runtime dependencies.
 
 Command used:
 
@@ -219,9 +229,9 @@ Set `NVD_KEY` to a locally obtained NVD API key when the optional API-key form o
 mvn org.owasp:dependency-check-maven:13.0.0:check -DnvdApiKey="$NVD_KEY"
 ```
 
-The initial scan, while the project used Spring Boot 4.0.1, was reported to find 96 CVEs across 6 dependencies. This is retained only as a historical project observation because the original report is not present in the repository. The Spring Boot parent was updated to 4.2.0, the application was rebuilt, and the final scan was rerun.
+The earlier 4.0.1-era scan was reported to find 96 CVEs across 6 dependencies. This remains a historical project observation because the original report is not retained in the repository. The Spring Boot parent was updated to 4.2.0, the application was rebuilt, and the final scan was rerun.
 
-The final Dependency-Check results reported:
+The final Dependency-Check report contains:
 
 - 39 dependencies scanned
 - 17 unique dependencies
@@ -233,8 +243,7 @@ The NVD and CISA KEV analyzers ran. The Sonatype OSS Index analyzer was disabled
 
 ### Task 8: Artifact Repository Simulation
 
-The project explored how distributable artifacts can be published to and retrieved from a local Maven repository.
-A local file-based Maven repository was used to simulate publishing and retrieving an artifact. This exercise did not use a shared repository server.
+This exercise simulated publishing and retrieving a distributable artifact with a local file-based Maven repository. It did not use a shared or public artifact server.
 
 The artifact was published to the local Maven repository with:
 
@@ -248,7 +257,7 @@ It was then retrieved from that repository into a fresh client cache with:
 mvn -Dmaven.repo.local=/tmp/devops-m2-client org.apache.maven.plugins:maven-dependency-plugin:3.11.0:get -Dartifact=com.stereo:devops-packaging-demo:1.0.0 -DremoteRepositories=local-m2::default::file:///home/victor/.m2/repository -Dtransitive=false
 ```
 
-The local Maven repository exercise reported successful installation and retrieval.
+The local Maven repository exercise completed with successful installation and retrieval.
 
 ## 4. Testing and Evidence
 
@@ -257,14 +266,15 @@ The packaged application and dependency workflow were checked with the following
 | Check | Command or evidence | Result |
 |---|---|---|
 | Dependency resolution | `mvn dependency:tree` | Maven displayed the direct web starter and its transitive dependencies. |
-| Dependency update check | `mvn -U versions:display-dependency-updates` | Reported Spring Boot `4.2.0` as an update from `4.0.1`; the parent version was then updated in `pom.xml`. |
+| Dependency update check | `mvn -U versions:display-dependency-updates` | Identified Spring Boot `4.2.0` as an update from `4.0.1`; the parent version was then updated in `pom.xml`. |
 | Executable JAR build | `mvn clean package` | `BUILD SUCCESS`; created `target/devops-packaging-demo-1.0.0.jar`. |
 | Development smoke check | Run the JAR with `config/dev/`, then `curl http://localhost:8080/health` | Returned `OK`. |
 | Staging smoke check | Run the same JAR with `config/staging/`, then `curl http://localhost:8081/health` | Returned `OK`. |
 | Unit test | `mvn test` | The health-controller test verifies HTTP 200 and the `OK` response body. |
 | Artifact integrity | `scripts/verify-artifact.sh` | Generates and verifies the JAR SHA-256 checksum and confirms packaged application classes. |
+| Submission archive | `scripts/create-submission-archive.sh` | Rebuilds, validates, and packages the project submission. |
 | Dependency audit | OWASP Dependency-Check Maven plugin `13.0.0` | The final report recorded 39 dependencies scanned (17 unique), 0 vulnerable dependencies, 0 vulnerabilities, and 0 suppressed. The Sonatype OSS Index analyzer was disabled because credentials were not configured; NVD and CISA KEV ran. |
-| Artifact repository simulation | `mvn clean install`, followed by `dependency:get` from the local file repository | Maven installed the artifact locally, and retrieval into a fresh client cache was reported. |
+| Artifact repository simulation | `mvn clean install`, followed by `dependency:get` from the local file repository | Maven installed the artifact locally and retrieved it into a fresh client cache. |
 
 The repository contains screenshots and text logs for the build, health checks, and dependency audit:
 
