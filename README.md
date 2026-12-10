@@ -249,7 +249,7 @@ The NVD and CISA KEV analyzers ran. The Sonatype OSS Index analyzer was disabled
 
 ### Task 8: Artifact Repository Simulation
 
-This exercise simulated publishing and retrieving a distributable artifact with a local file-based Maven repository. It did not use a shared or public artifact server.
+The original exercise simulated publishing and retrieving a distributable artifact with a local file-based Maven repository. It did not use a shared or public artifact server.
 
 The artifact was published to the local Maven repository with:
 
@@ -265,6 +265,39 @@ mvn -Dmaven.repo.local=/tmp/devops-m2-client org.apache.maven.plugins:maven-depe
 
 The local Maven repository exercise completed with successful installation and retrieval.
 
+### Nexus Repository Learning Exercise
+
+Nexus Repository Manager provides a hosted Maven repository for learning real
+artifact publication and retrieval. The project includes reproducible Nexus
+configuration in `nexus/docker-compose.yml` and Maven credentials/environment
+settings in `nexus/settings.xml`.
+
+Start the local Nexus container:
+
+```bash
+docker compose -f nexus/docker-compose.yml up -d
+```
+
+Create or confirm hosted repositories named `maven-releases` and
+`maven-snapshots` in the Nexus UI. Set local credentials without committing
+them:
+
+```bash
+export NEXUS_USERNAME=admin
+export NEXUS_PASSWORD='<local-nexus-password>'
+```
+
+Run the complete learning exercise:
+
+```bash
+scripts/nexus-exercise.sh
+```
+
+The script builds the project, deploys `1.0.0` to `maven-releases`, retrieves it
+into `/tmp/devops-m2-nexus-client`, queries the Nexus API, and saves evidence
+under `evidence/nexus/`. Maven credentials come only from environment variables
+and the repository contains no credentials.
+
 ## 4. Testing and Evidence
 
 The packaged application and dependency workflow were checked with the following commands and results:
@@ -279,6 +312,8 @@ The packaged application and dependency workflow were checked with the following
 | Unit test | `mvn test` | The health-controller test verifies HTTP 200 and the `OK` response body. |
 | Artifact integrity | `scripts/verify-artifact.sh` | Generates and verifies the JAR SHA-256 checksum and confirms packaged application classes. |
 | Submission archive | `scripts/create-submission-archive.sh` | Rebuilds, validates, and packages the project submission. |
+| Nexus publication | `scripts/nexus-exercise.sh` | Deployed `com.stereo:devops-packaging-demo:1.0.0` to `maven-releases`; Nexus component search returned one Maven component. |
+| Nexus retrieval | Maven dependency plugin with a fresh `/tmp/devops-m2-nexus-client` cache | Retrieved the executable JAR; POM and JAR both returned HTTP 200 from Nexus. |
 | Dependency audit | OWASP Dependency-Check Maven plugin `13.0.0` | The final report recorded 39 dependencies scanned (17 unique), 0 vulnerable dependencies, 0 vulnerabilities, and 0 suppressed. The Sonatype OSS Index analyzer was disabled because credentials were not configured; NVD and CISA KEV ran. |
 | Artifact repository simulation | `mvn clean install`, followed by `dependency:get` from the local file repository | Maven installed the artifact locally and retrieved it into a fresh client cache. |
 
@@ -290,6 +325,9 @@ The repository contains screenshots and text logs for the build, health checks, 
 - [Complete Dependency-Check HTML report](evidence/dependency-check-report.html)
 - [Development and staging health-check text log](evidence/health-checks.txt)
 - [Executable JAR SHA-256 checksum](evidence/devops-packaging-demo-1.0.0.jar.sha256)
+- [Nexus component search result](evidence/nexus/nexus-search.json)
+- [Nexus POM/JAR HTTP verification](evidence/nexus/nexus-http-verification.txt)
+- [Nexus-retrieved JAR checksum](evidence/nexus/retrieved-jar.sha256)
 
 The generated JAR is under `target/`, which is excluded by `.gitignore`. Include [target/devops-packaging-demo-1.0.0.jar](target/devops-packaging-demo-1.0.0.jar) separately in the submission archive.
 
