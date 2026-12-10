@@ -20,8 +20,18 @@ jobs:
           java-version: "25"
           cache: maven
 
-      - name: Run tests and package
-        run: mvn clean package
+      - name: Run tests
+        run: mvn test
+
+      - name: Package executable JAR
+        run: mvn package
+
+      - name: Upload test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: target/surefire-reports/
 
       - name: Verify executable artifact
         run: scripts/verify-artifact.sh

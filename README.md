@@ -89,6 +89,12 @@ mvn test
 
 The test suite verifies that `HealthController` returns HTTP 200 and the body `OK` for `/health`.
 
+### Continuous Integration and Failure Handling
+
+GitHub Actions runs tests and packaging for pushes to `main` and pull requests. Maven returns a non-zero exit status for test or build failures, causing the workflow to fail and preventing later packaging and artifact-upload steps.
+
+If tests fail, the workflow uploads files from `target/surefire-reports/` for diagnosis. Successful runs verify the JAR and upload it as a GitHub Actions artifact.
+
 ### Artifact Integrity Validation
 
 After packaging, generate and verify the executable JAR checksum and confirm that the packaged application classes are present:
@@ -307,7 +313,8 @@ The generated JAR is under `target/`, which is excluded by `.gitignore`. Include
 **Language scope:**
 
 - The implemented application and packaging workflow are Java-only.
-- Node.js and Python support are not applicable to this Spring Boot/Maven assignment.
+- Node.js and Python ecosystems are not applicable because this assignment specifies a Spring Boot/Maven implementation.
+- Maven packaging is therefore the only build system used by this project.
 
 Maven manages the application dependencies and automates the build and packaging process.
 

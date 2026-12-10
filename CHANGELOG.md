@@ -19,3 +19,4 @@ MAJOR.MINOR.PATCH semantic versioning.
 - Artifact checksum and structure validation script.
 - Submission archive automation script.
 - GitHub Actions build and validation workflow.
+- Explicit CI test-failure reporting and multi-language scope documentation.
